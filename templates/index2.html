@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowd Management System - Command Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">◆</span>
+                    CROWD MANAGEMENT SYSTEM
+                    <span class="logo-icon">◆</span>
+                </h1>
+                <p class="tagline">AI-Powered Intelligence Command Center</p>
+            </div>
+            <div class="system-status">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text" id="statusText">INITIALIZING</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Live Counter -->
+            <section class="card card-large">
+                <div class="card-header">
+                    <h2 class="card-title">LIVE PEOPLE COUNT</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="card-content">
+                    <div class="counter-display">
+                        <div class="counter-number" id="peopleCount">0</div>
+                        <div class="counter-unit">PERSONS</div>
+                    </div>
+                    <div class="counter-change" id="counterChange"></div>
+                </div>
+            </section>
+
+            <!-- Risk Level -->
+            <section class="card card-large">
+                <div class="card-header">
+                    <h2 class="card-title">RISK LEVEL</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="card-content risk-content">
+                    <div class="risk-badge">
+                        <span class="risk-level" id="riskLevel">LOW</span>
+                        <span class="risk-indicator" id="riskIndicator"></span>
+                    </div>
+                    <p class="risk-description" id="riskDescription">Environment is safe. No immediate threats detected.</p>
+                </div>
+            </section>
+
+            <!-- Density Gauge -->
+            <section class="card card-medium">
+                <div class="card-header">
+                    <h2 class="card-title">CROWD DENSITY</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="card-content">
+                    <div class="gauge-container">
+                        <svg class="circular-gauge" viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#00ff88;stop-opacity:1" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <circle cx="100" cy="100" r="90" class="gauge-background"/>
+                            <circle cx="100" cy="100" r="90" class="gauge-progress" id="densityGauge"/>
+                        </svg>
+                        <div class="gauge-text">
+                            <span class="gauge-percentage" id="densityPercentage">0%</span>
+                            <span class="gauge-label">DENSITY</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Surge Probability -->
+            <section class="card card-medium">
+                <div class="card-header">
+                    <h2 class="card-title">SURGE PROBABILITY</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="card-content">
+                    <div class="progress-container">
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" id="surgeBar"></div>
+                            <div class="progress-glow" id="surgeGlow"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span class="progress-value" id="surgePercentage">0%</span>
+                            <span class="progress-label">PROBABILITY</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Information -->
+            <section class="card card-full">
+                <div class="card-header">
+                    <h2 class="card-title">SYSTEM INFORMATION</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="card-content status-grid">
+                    <div class="status-item">
+                        <span class="status-label">SYSTEM STATUS</span>
+                        <span class="status-value" id="systemStatus">CONNECTING...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">CURRENT TIME</span>
+                        <span class="status-value" id="currentTime">--:--:--</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">LAST UPDATE</span>
+                        <span class="status-value" id="lastUpdate">NEVER</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">API ENDPOINT</span>
+                        <span class="status-value">/api/status</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">DATA REFRESH</span>
+                        <span class="status-value">1s</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">UPTIME</span>
+                        <span class="status-value" id="uptime">00:00:00</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 AI-Powered Crowd Management System | Real-time Analytics Dashboard</p>
+            <p class="footer-secondary">Powered by YOLO Detection Engine | Flask Backend</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
